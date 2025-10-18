@@ -1,0 +1,38 @@
+name: tortas_luly_stack
+services:
+#  tortas_luly_backend:
+#    build: .
+#    container_name: tortas_luly_backend
+#    volumes:
+#      - .:/code
+#    ports:
+#      - "3002:3002"
+#    depends_on:
+#      - tortas_luly_database
+#    env_file:
+#      - .env
+#    networks:
+#      - external_services_network
+#    restart: unless-stopped
+
+  tortas_luly_database:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: tortas_luly
+      POSTGRES_USER: tortas_luly_user
+      POSTGRES_PASSWORD: Seguro1234
+    ports:
+      - "5435:5432"
+    volumes:
+      - db_data_tortas_luly:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - external_services_network
+    restart: unless-stopped
+
+volumes:
+  db_data_tortas_luly:
+
+networks:
+  external_services_network:
+    external: true

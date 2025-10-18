@@ -1,0 +1,38 @@
+[tool.poetry]
+name = "tortas-luly-backend"
+version = "0.1.0"
+description = "Backend API for Tortas Luly - A cake ordering system"
+authors = ["Tortas Luly <info@tortasluly.com>"]
+readme = "README.md"
+packages = [{include = "app", from = "."}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = "^2.3.3"
+psycopg2-binary = "^2.9.7"
+python-dotenv = "^1.0.0"
+flask-cors = "^4.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-flask = "^1.2.0"
+black = "^23.7.0"
+flake8 = "^6.0.0"
+mypy = "^1.5.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+start = "app:main"
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
